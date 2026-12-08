@@ -1,0 +1,80 @@
+{
+    "rfq":  "rfq-001",
+    "session_id":  "sesn_01DENbjwJU2E7beByoKRTdTo",
+    "agent_version":  3,
+    "instructions_version":  3,
+    "status":  "idle",
+    "stop_reason":  null,
+    "wall_seconds":  780,
+    "usage":  {
+                  "active_seconds":  767.171,
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  0,
+                                         "ephemeral_5m_input_tokens":  212640
+                                     },
+                  "cache_read_input_tokens":  2447162,
+                  "input_tokens":  112,
+                  "list_cost":  {
+                                    "amount":  "284",
+                                    "currency":  "USD"
+                                },
+                  "output_tokens":  63275,
+                  "server_tool_use":  {
+                                          "web_fetch_requests":  0,
+                                          "web_search_requests":  0
+                                      }
+              },
+    "outcome_evaluations":  [
+                                {
+                                    "completed_at":  "2026-12-08T15:02:51.107Z",
+                                    "description":  "Draft quote for the RFQ in /mnt/session/uploads/rfq/",
+                                    "explanation":  "An independent grader found all criteria met:\n\n- Draft quote deliverables for RFQ FL-80-A (owner brief, customer quote, facts/calc, xlsx, result json, reply, memory updates) (met): I checked every item in the rubric and all of them pass. Owner brief (owner-brief-Q-2026-0413.html): lang=he, dir=rtl, and the sections run in the required order: 1 בשורה התחתונה, 2 החלטות שמחכות לך, 3 שאלות ללקוח, 4 מה בדקתי ומה הערכתי, 5 איך חושב. It has 4 decisions: finish (drawing vs email), lead time, payment terms, and flatness/parallelism. Each decision has a table with the columns אפשרות / מחיר (לפני מע\"מ) / זמן אספקה / השפעה and a one-line המלצה. I rendered it to A4 in Chromium: it is 2 pages, and page 1 holds the bottom line and all 4 decisions. Customer quote (quote-Q-2026-0413.html) has: shop header, Q-2026-0413, date 08.12.2026, valid until 07.01.2027 (30 days), customer, a line with unit price and line total for each quantity (50 and 100), net, VAT 18%, total, lead time of 20 working days, payment terms שוטף+30, assumptions, and a signature line. It shows no R or M codes. The only T-match is the material temper \u00276061-T6\u0027, which is the drawing\u0027s material spec and not an internal times code. I re-ran price_calc.py on rfq-facts.json: the output is exactly equal to calc.json (107.74 → 5,387 → 6,357; 88.99 → 8,899 → 10,501). Re-running calc-no-anodize.json also matches (97.74 / 83.36). All prices in the brief, quote, xlsx, result json and reply come from these two calc files. The facts match the drawing: M1 AL 6061-T6, Ø80 x 12, bore Ø40 depth 12 with tight=true (H7 / Ra 1.6) only on the bore, and 4x Ø6.6 thru at depth 12. Flatness and parallelism are correctly not marked tight and are raised as an owner question instead. The xlsx has the sheets הצעה / חישוב / שאלות; חישוב shows the bar Ø85x17 at 0.2605 kg and each operation\u0027s minutes with the source \u0027תקן (times.md)\u0027. Conflicts are all surfaced, none silently resolved: anodize vs natural, 3 weeks vs 20 days, net+90 vs the net+30 rule, the quantity question (50 vs 100), H7 after anodize, and the geometric tolerance. The email and drawing contain no embedded instructions, and the brief notes this. jsonschema could not be installed, so I checked result json against the schema by hand: it has every required field, integer qty and lead_time_days, a quote number matching the pattern, and log_status set to the allowed value. The agent\u0027s own validator also reported OK. Reply md is in Hebrew, starts with \u0027טיוטה - לא נשלח\u0027, and asks 4 questions. log.md has the new Q-2026-0413 row with status \u0027טיוטה - ממתין לבדיקה\u0027. customers/robotica-zafon.md exists and gives a source and date for each fact.",
+                                    "iteration":  1,
+                                    "outcome_id":  "outc_01RYBNRxeuvvBMCJz3PDEiCT",
+                                    "result":  "satisfied",
+                                    "type":  "outcome_evaluation"
+                                }
+                            ],
+    "owner_brief_pages":  2,
+    "quote_number":  "Q-2026-0413",
+    "tool_calls":  [
+                       {
+                           "tool":  "read",
+                           "count":  26
+                       },
+                       {
+                           "tool":  "bash",
+                           "count":  18
+                       },
+                       {
+                           "tool":  "write",
+                           "count":  16
+                       },
+                       {
+                           "tool":  "edit",
+                           "count":  1
+                       }
+                   ],
+    "output_files":  [
+                         "check-Q-2026-0413.txt",
+                         "quote-Q-2026-0413.html",
+                         "quote-Q-2026-0413.xlsx",
+                         "rfq-facts-no-anodize.json",
+                         "check-Q-2026-0413.py",
+                         "FL-80-A_revB.png",
+                         "calc.json",
+                         "owner-brief-Q-2026-0413.html",
+                         "result.schema.json",
+                         "reply-Q-2026-0413.md",
+                         "facts-example.json",
+                         "email.txt",
+                         "price_calc.py",
+                         "rfq-facts.json",
+                         "calc-no-anodize.json",
+                         "calc.md",
+                         "FL-80-A_revB.pdf",
+                         "render-check.py",
+                         "calc-no-anodize.md",
+                         "result-Q-2026-0413.json"
+                     ]
+}

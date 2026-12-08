@@ -11,8 +11,21 @@ Step "Updating agent $($ids.agent_id) (current version $old)"
 $body = Read-Template "agent-rfq-quoter.json"
 $body | Add-Member -NotePropertyName version -NotePropertyValue $old -Force   # 409 if someone else changed it meanwhile
 $a = Invoke-Api POST "/agents/$($ids.agent_id)" $body
-Set-Id $ids "agent_version" $a.version; Save-Ids $ids
+Set-Id $ids "agent_version" $a.version; Set-Id $ids "instructions" 3; Save-Ids $ids
 Write-Host "Agent is now version $($a.version)"
+
+Step "shop-pricing: add seed files that are not in the store yet (v3 adds times.md)"
+$have = @(); $page = $null
+do {
+    $path = "/memory_stores/$($ids.pricing_store_id)/memories?path_prefix=/"; if ($page) { $path += "&page=$page" }
+    $r = Invoke-Api GET $path $null $BetaMemory; $have += @($r.data | ForEach-Object { $_.path }); $page = $r.next_page
+} while ($page)
+$proot = Join-Path $Repo "seed\pricing"
+Get-ChildItem $proot -Recurse -File | ForEach-Object {
+    $rel = "/" + $_.FullName.Substring($proot.Length + 1).Replace("\", "/")
+    if ($have -contains $rel) { Write-Host "  exists $rel (not changed)" }
+    else { Invoke-Api POST "/memory_stores/$($ids.pricing_store_id)/memories" @{ path = $rel; content = (Read-Utf8 $_.FullName) } $BetaMemory | Out-Null; Write-Host "  added $rel" }
+}
 
 Step "New quote-history store (clean seed)"
 Set-Id $ids ("history_store_id_v" + $old) $ids.history_store_id

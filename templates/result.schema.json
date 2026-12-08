@@ -1,0 +1,25 @@
+{
+ "$comment": "result-<number>.json: the machine-readable summary the agent (version 3) writes next to the HTML/Excel. The pipeline validates it with scripts/eval_run.py before anyone reads the PDF.",
+ "type": "object",
+ "required": ["quote_number", "customer", "lines", "orders", "payment_terms", "decisions", "customer_questions", "owner_questions", "not_priced", "log_status", "calc_version", "pricing_hash"],
+ "properties": {
+  "quote_number": {"type": "string", "pattern": "^Q-2026-\\d{4}$"},
+  "customer": {"type": "string"},
+  "calc_version": {"type": "string"},
+  "pricing_hash": {"type": "string"},
+  "lines": {"type": "array", "items": {"type": "object", "required": ["part", "rev", "qty", "unit_price", "line_total"],
+   "properties": {"part": {"type": "string"}, "rev": {"type": "string"}, "qty": {"type": "integer"},
+    "unit_price": {"type": ["number", "null"]}, "line_total": {"type": ["number", "null"]}}}},
+  "orders": {"type": "array", "items": {"type": "object", "required": ["name", "net", "vat", "total", "lead_time_days"],
+   "properties": {"name": {"type": "string"}, "net": {"type": ["number", "null"]}, "vat": {"type": ["number", "null"]},
+    "total": {"type": ["number", "null"]}, "lead_time_days": {"type": "integer"}}}},
+  "payment_terms": {"type": "string"},
+  "decisions": {"type": "array", "items": {"type": "object", "required": ["title", "options", "recommendation"],
+   "properties": {"title": {"type": "string"}, "recommendation": {"type": "string"},
+    "options": {"type": "array", "items": {"type": "object", "required": ["option", "price", "lead_time", "effect"]}}}}},
+  "customer_questions": {"type": "array", "items": {"type": "string"}},
+  "owner_questions": {"type": "array", "items": {"type": "string"}},
+  "not_priced": {"type": "array", "items": {"type": "string"}},
+  "log_status": {"type": "string", "enum": ["טיוטה - ממתין לבדיקה"]}
+ }
+}

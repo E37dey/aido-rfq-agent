@@ -1,0 +1,54 @@
+{
+ "rfq": "Q-2026-0414 מכשור ים (דמו) BU-30",
+ "parts": [
+  {
+   "part": "BU-30",
+   "rev": "A",
+   "material": "M4",
+   "shape": "turned",
+   "final_dia": 30,
+   "final_length": 25,
+   "features": [
+    {
+     "type": "od_turn",
+     "dia": 30,
+     "length": 25,
+     "side": 1,
+     "note": "Ø30 לפי השרטוט, טולרנס כללי ISO 2768-m"
+    },
+    {
+     "type": "bore",
+     "dia": 16,
+     "depth": 25,
+     "side": 1,
+     "tight": true,
+     "tight_reason": "Ø16 H7 (+0.018/0) THRU"
+    }
+   ],
+   "finish": {
+    "anodize": false
+   },
+   "heat_treat": {
+    "harden": false
+   },
+   "history_times": [],
+   "notes": [
+    "חומר בשרטוט: POM-C (ACETAL). מתומחר כ-M4 POM.",
+    "הערות שרטוט: CHAMFER 0.5x45° ALL EDGES, BREAK SHARP EDGES. אין לזה פעולה נפרדת במחשבון; נכלל בזמני החריטה.",
+    "אין דרישת Ra בשרטוט.",
+    "כל המידות מסומנות בשרטוט; לא נמדד דבר בקנה מידה."
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "name": "20 יח'",
+   "lines": [
+    {
+     "part": "BU-30",
+     "qty": 20
+    }
+   ]
+  }
+ ]
+}

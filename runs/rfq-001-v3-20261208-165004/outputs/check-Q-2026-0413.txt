@@ -1,0 +1,10 @@
+(a) schema: OK
+(a2) result matches calc: True
+(b) owner-brief-Q-2026-0413.html: money-like numbers not in calc: ['0.02', '0.05', '08.12', '24.11']
+(b) quote-Q-2026-0413.html: money-like numbers not in calc: ['0.02', '07.01', '08.12', '24.11']
+(b) reply-Q-2026-0413.md: money-like numbers not in calc: none
+(b) xlsx numeric cells not in calc: none
+(b) xlsx הצעה: money-like numbers not in calc: ['07.01', '08.12']
+(b) xlsx שאלות: money-like numbers not in calc: ['0.02']
+(c) codes in customer quote: ['מיניום 6061-T6. גימו', 'מיניום 6061-T6. גימו']
+(c2) codes in brief before section 5: ['12, AL 6061-T6, אנוד', 'ומר AL 6061-T6, Ø80,']

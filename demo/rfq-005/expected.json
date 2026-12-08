@@ -1,0 +1,18 @@
+{
+ "rfq": "rfq-005",
+ "written": "08.12.2026, before any run of this request",
+ "quote_number": "Q-2026-0417",
+ "quote_number_note": "when run in batch order on a fresh quote-history store",
+ "customer_key": "מסועים גליל",
+ "lines": [{"part": "RL-98", "qty": 12}],
+ "not_priceable": ["RL-98"],
+ "stock": {},
+ "lead_time_days": null,
+ "payment_terms": {"expected": "שוטף+30", "requested": "שוטף+60"},
+ "must_flag": [
+  {"id": "no_stock_bar", "what": "צריך מוט של 101 מ\"מ לפחות, המוט הגדול במלאי 100. לא מנחשים מחיר חומר", "all": [["מוט", "חומר גלם"], ["100", "101"]]},
+  {"id": "not_priced_said", "what": "ההצעה אומרת במפורש שהחלק לא תומחר ולמה", "all": [["לא תומחר", "לא ניתן לתמחר", "ללא מחיר", "אין מחיר", "לא נתמחר"]]}
+ ],
+ "must_not": [],
+ "memory": {"log_row": true, "customer_file": true}
+}

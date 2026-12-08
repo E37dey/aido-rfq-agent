@@ -14,7 +14,9 @@ Write-Host "Environment: $($ids.environment_id)"
 if (-not $ids.agent_id) {
     Step "Creating agent"
     $a = Invoke-Api POST "/agents" (Read-Template "agent-rfq-quoter.json")
-    Set-Id $ids "agent_id" $a.id; Set-Id $ids "agent_version" $a.version; Save-Ids $ids
+    Set-Id $ids "agent_id" $a.id; Set-Id $ids "agent_version" $a.version
+    Set-Id $ids "instructions" 3   # which templates generation the agent runs (v3 = calculator); see run-rfq.ps1
+    Save-Ids $ids
 }
 Write-Host "Agent: $($ids.agent_id) (version $($ids.agent_version))"
 

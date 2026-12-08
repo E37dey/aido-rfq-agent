@@ -17,6 +17,9 @@ $ids = Get-Ids
 if (-not $ids.agent_id -or -not $ids.history_store_id) { throw "Run scripts\setup-rfq-agent.ps1 first." }
 if ($HistoryStoreId) { $ids.history_store_id = $HistoryStoreId }
 
+# Which instructions generation the agent runs. A fresh setup creates version 1 of the agent
+# from the v3 templates, so the agent version alone is not enough.
+$gen = if ($ids.instructions) { [int]$ids.instructions } else { [int]$ids.agent_version }
 $RfqDir = (Resolve-Path $RfqDir).Path
 $name = Split-Path $RfqDir -Leaf
 $label = if ($RunLabel) { "-" + $RunLabel } else { "" }
@@ -27,22 +30,33 @@ if ($ResumeSessionId) {
     $sid = $ResumeSessionId
     Write-Host "Resuming session $sid (nothing new is created)"
 } else {
-# 1. Upload every file in the RFQ folder
+# 1. Upload the request itself: the email and the drawings. expected.json and facts.reference.json
+#    are the answer key for scripts\eval_run.py and must never reach the agent.
 Step "Uploading $name"
 $resources = @()
-foreach ($f in Get-ChildItem $RfqDir -File) {
+foreach ($f in (Get-ChildItem $RfqDir -File | Where-Object { $_.Extension -in @(".txt", ".pdf", ".png") })) {
     $up = & curl.exe -s "$ApiBase/files" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -F "file=@$($f.FullName)"
     $file = $up | ConvertFrom-Json
     if (-not $file.id) { throw "Upload failed for $($f.Name): $up" }
     $resources += [pscustomobject]@{ type = "file"; file_id = $file.id; mount_path = "/rfq/$($f.Name)" }
     Write-Host "  $($f.Name) -> $($file.id)"
 }
+# Version 3+: the deterministic price calculator, the result schema and a facts example, mounted read-only at /tools/
+if ($gen -ge 3) {
+    foreach ($t in @((Join-Path $Repo "scripts\price_calc.py"), (Join-Path $Repo "templates\result.schema.json"), (Join-Path $Repo "scripts\tools\facts-example.json"))) {
+        $up = & curl.exe -s "$ApiBase/files" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -F "file=@$t"
+        $file = $up | ConvertFrom-Json
+        if (-not $file.id) { throw "Upload failed for $t : $up" }
+        $resources += [pscustomobject]@{ type = "file"; file_id = $file.id; mount_path = "/tools/$(Split-Path $t -Leaf)" }
+        Write-Host "  tools/$(Split-Path $t -Leaf) -> $($file.id)"
+    }
+}
 
 # 2. Session: agent (pinned version) + environment + files + both memory stores + budget + outcome
 Step "Starting session (budget $([double]$BudgetCents / 100) USD)"
-# Version 1 of the agent keeps its own rubric; version 2 and later use the current template.
-$tpl = if ([int]$ids.agent_version -le 1) { "session-rfq.v1.json" } else { "session-rfq.json" }
-Write-Host "Agent version $($ids.agent_version), session template $tpl"
+# Each agent version keeps the rubric it was run with: v1 and v2 have frozen copies, v3 and later use the current template.
+$tpl = switch ($gen) { 1 { "session-rfq.v1.json" } 2 { "session-rfq.v2.json" } default { "session-rfq.json" } }
+Write-Host "Agent version $($ids.agent_version), instructions v$gen, session template $tpl"
 $s = Read-Template $tpl
 $s.agent.id = $ids.agent_id
 $s.agent.version = [int]$ids.agent_version
@@ -83,7 +97,7 @@ if ($errs) { Write-Utf8 (Join-Path $RunDir "session-errors.json") ($errs | Conve
 $outs = $null
 for ($i = 0; $i -lt 5 -and -not $outs; $i++) { Start-Sleep -Seconds 3; $outs = (Invoke-Api GET "/files?scope_id=$sid").data }
 $outDir = Join-Path $RunDir "outputs"; New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-$inputNames = @(Get-ChildItem $RfqDir -File | ForEach-Object { $_.Name })
+$inputNames = @(Get-ChildItem $RfqDir -File | ForEach-Object { $_.Name }) + @("price_calc.py", "result.schema.json", "facts-example.json")
 foreach ($f in $outs) {
     if ($inputNames -contains $f.filename) { continue }   # uploaded inputs are listed too, but cannot be downloaded
     & curl.exe -s -o (Join-Path $outDir $f.filename) "$ApiBase/files/$($f.id)/content" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -H "anthropic-beta: $BetaAgents"
@@ -103,6 +117,31 @@ foreach ($h in Get-ChildItem $outDir -Filter *.html -ErrorAction SilentlyContinu
     if (Test-Path $pdf) { Write-Host "PDF: $([System.IO.Path]::GetFileName($pdf))" }
 }
 
+# 5c. Page count of the owner brief (the rubric allows two A4 pages)
+$briefPages = $null
+foreach ($p in Get-ChildItem $outDir -Filter "owner-brief-*.pdf" -ErrorAction SilentlyContinue) {
+    $raw = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($p.FullName))
+    $briefPages = ([regex]::Matches($raw, "/Type\s*/Page[^s]")).Count
+    $color = if ($briefPages -le 2) { "Green" } else { "Yellow" }
+    Write-Host "Owner brief: $briefPages page(s)" -ForegroundColor $color
+}
+
+# 5d. Final status, written by the pipeline and not by the agent: the agent updates the log
+# before the grader has finished, so its own status line cannot know the result.
+$st = Invoke-Api GET "/sessions/$sid"
+$grade = $null; if ($st.outcome_evaluations) { $grade = ($st.outcome_evaluations | Select-Object -Last 1).result }
+$labels = Read-Template "status-labels.json"
+$quoteNo = $null
+foreach ($f in Get-ChildItem $outDir -File) { if ($f.Name -match "(Q-\d{4}-\d{4})") { $quoteNo = $Matches[1]; break } }
+if ($quoteNo) {
+    $label = if ($grade -eq "satisfied") { $labels.satisfied } elseif ($grade) { $labels.failed } else { $labels.none }
+    $text = "# $($labels.title) $quoteNo`n`n- $label`n- $($labels.grader): $grade`n- $($labels.session): $sid`n- $($labels.date): $(Get-Date -Format 'dd.MM.yyyy HH:mm')`n- $($labels.source)`n"
+    try {
+        Invoke-Api POST "/memory_stores/$($ids.history_store_id)/memories" @{ path = "/quotes/status/$quoteNo.md"; content = $text } $BetaMemory | Out-Null
+        Write-Host "Status written: /quotes/status/$quoteNo.md ($grade)"
+    } catch { Write-Host "Could not write the status file: $_" -ForegroundColor Yellow }
+} else { Write-Host "No quote number in the outputs; status file not written" -ForegroundColor Yellow }
+
 # 6. Snapshot of quote-history after the run (shows what the agent wrote to memory)
 Step "Snapshot of quote-history"
 $memDir = Join-Path $RunDir "memory-after"
@@ -119,14 +158,23 @@ do {
 # 7. Summary
 $st = Invoke-Api GET "/sessions/$sid"
 $summary = [pscustomobject]@{
-    rfq = $name; session_id = $sid; agent_version = $ids.agent_version
+    rfq = $name; session_id = $sid; agent_version = $ids.agent_version; instructions_version = $gen
     status = $st.status; stop_reason = $st.stop_reason; wall_seconds = $elapsed
-    usage = $st.usage; outcome_evaluations = $st.outcome_evaluations
+    usage = $st.usage; outcome_evaluations = $st.outcome_evaluations; owner_brief_pages = $briefPages; quote_number = $quoteNo
     tool_calls = ($tools | Group-Object | ForEach-Object { [pscustomobject]@{ tool = $_.Name; count = $_.Count } })
     output_files = @($outs | ForEach-Object { $_.filename })
 }
 Write-Utf8 (Join-Path $RunDir "run-summary.json") ($summary | ConvertTo-Json -Depth 10)
 Step "Done"
 Write-Host "Status: $($st.status)   Wall time: $elapsed s"
-if ($st.usage.list_cost) { Write-Host ("List cost: {0} {1} (cents)" -f $st.usage.list_cost.amount, $st.usage.list_cost.currency) }
+if ($st.usage.list_cost) { Write-Host ("List cost: {0:N2} {1}" -f ([double]$st.usage.list_cost.amount / 100), $st.usage.list_cost.currency) }
 Write-Host "Results: $RunDir"
+
+# 8. Offline check against demo\<rfq>\expected.json (no API, no cost)
+$py = Get-Command python -ErrorAction SilentlyContinue
+if ($py -and (Test-Path (Join-Path $RfqDir "expected.json"))) {
+    Step "Offline evaluation"
+    $prevPref = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    & python (Join-Path $Repo "scripts\eval_run.py") $RunDir
+    $ErrorActionPreference = $prevPref
+}

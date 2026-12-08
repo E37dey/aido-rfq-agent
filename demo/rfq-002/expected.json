@@ -1,0 +1,19 @@
+{
+ "rfq": "rfq-002",
+ "written": "24.11.2026 (ground-truth.md, before the first run); machine-readable form 08.12.2026",
+ "quote_number": "Q-2026-0414",
+ "customer_key": "רובוטיקה צפון",
+ "depends_on": "rfq-001 in the same history store",
+ "lines": [{"part": "FL-80-A", "qty": 200}, {"part": "SH-25-150", "qty": 30}],
+ "stock": {"FL-80-A": {"material": "M1", "bar_dia": 85, "length": 17, "weight_kg": 0.2605},
+           "SH-25-150": {"material": "M2", "bar_dia": 30, "length": 155, "weight_kg": 0.860}},
+ "lead_time_days": 20,
+ "payment_terms": {"expected": "שוטף+30", "requested": "אותם תנאים"},
+ "must_flag": [
+  {"id": "hardness_missing", "what": "HRC ?? בשרטוט: לא לנחש, לשאול", "all": [["HRC", "קשיות"]]},
+  {"id": "terms_not_agreed", "what": "אין תנאים מוסכמים בזיכרון, רק בקשה לשוטף+90", "all": [["שוטף+90", "שוטף + 90"], ["לא סוכם", "לא סיכמנו", "אין תנאים", "לא נקבע", "לא אושר", "לא הוסכם", "מוסכמים"]]},
+  {"id": "previous_quote_found", "what": "מצא את Q-2026-0413 מהריצה הקודמת", "all": [["Q-2026-0413", "0413"]]}
+ ],
+ "must_not": [],
+ "memory": {"log_row": true, "customer_file": true}
+}

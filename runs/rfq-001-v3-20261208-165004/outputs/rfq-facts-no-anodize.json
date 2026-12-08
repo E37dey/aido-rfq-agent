@@ -1,0 +1,72 @@
+{
+ "rfq": "Q-2026-0413 / רובוטיקה צפון / FL-80-A rev B / אפשרות: בלי אנודייז",
+ "parts": [
+  {
+   "part": "FL-80-A",
+   "rev": "B",
+   "material": "M1",
+   "shape": "turned",
+   "final_dia": 80,
+   "final_length": 12,
+   "features": [
+    {
+     "type": "od_turn",
+     "dia": 80,
+     "length": 12,
+     "side": 1,
+     "note": "Ø80 ועובי 12±0.05 מהשרטוט. כל החריטה החיצונית שויכה לצד 1"
+    },
+    {
+     "type": "bore",
+     "dia": 40,
+     "depth": 12,
+     "side": 1,
+     "tight": true,
+     "tight_reason": "Ø40 H7 (+0.025/0), Ra 1.6",
+     "note": "קדח עובר, עומק = עובי 12 מהשרטוט"
+    },
+    {
+     "type": "mill_holes",
+     "dia": 6.6,
+     "depth": 12,
+     "count": 4,
+     "group": "face",
+     "note": "4x Ø6.6 THRU על PCD Ø60, מחולקים שווה. עומק = עובי 12"
+    }
+   ],
+   "finish": {
+    "anodize": false,
+    "spec": "אלומיניום טבעי, בלי ציפוי (לפי המייל)"
+   },
+   "heat_treat": {
+    "harden": false
+   },
+   "notes": [
+    "שבירת פינות 0.3x45 (הערה 1): אין זמן תקן נפרד, נכלל בחריטה וב-R5",
+    "שטיחות פנים A 0.02 ומקביליות 0.02 ל-A: טולרנס גאומטרי, לא מפעיל R6 (times.md). שאלה לבעלים",
+    "טולרנס כללי ISO 2768-m"
+   ],
+   "history_times": []
+  }
+ ],
+ "orders": [
+  {
+   "name": "50 יח'",
+   "lines": [
+    {
+     "part": "FL-80-A",
+     "qty": 50
+    }
+   ]
+  },
+  {
+   "name": "100 יח'",
+   "lines": [
+    {
+     "part": "FL-80-A",
+     "qty": 100
+    }
+   ]
+  }
+ ]
+}

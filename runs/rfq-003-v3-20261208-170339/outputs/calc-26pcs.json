@@ -1,0 +1,134 @@
+{
+ "calc_version": "3.0",
+ "pricing_hash": "6c4d7198197c",
+ "rfq": "Q-2026-0414 מכשור ים (דמו) BU-30 - אפשרות 26 יח",
+ "parts": [
+  {
+   "part": "BU-30",
+   "rev": "A",
+   "material": "M4",
+   "material_name": "POM, מוט עגול",
+   "stock": {
+    "bar_dia": 35.0,
+    "length": 30.0,
+    "min_dia_needed": 33.0,
+    "weight_kg": 0.0407,
+    "material_cost_per_unit": 1.9535,
+    "codes": [
+     "M4"
+    ]
+   },
+   "ops": [
+    {
+     "id": "OP10",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 0.474,
+       "what": "פייסינג צד 1"
+      },
+      {
+       "code": "T3",
+       "minutes": 0.648,
+       "what": "חריטה Ø30 x 25"
+      },
+      {
+       "code": "T4",
+       "minutes": 0.722,
+       "what": "קדח Ø16 x 25"
+      }
+     ],
+     "material_factor": 0.8,
+     "r6": true,
+     "r6_reason": [
+      "Ø16 H7 (+0.018/0) THRU"
+     ],
+     "minutes_base": 2.344,
+     "minutes": 2.93,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    },
+    {
+     "id": "OP20",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 0.474,
+       "what": "פייסינג צד 2"
+      }
+     ],
+     "material_factor": 0.8,
+     "r6": false,
+     "r6_reason": [],
+     "minutes_base": 0.974,
+     "minutes": 0.974,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    }
+   ],
+   "anodize": false,
+   "area_dm2": 0.377,
+   "harden": false,
+   "part_weight_kg": 0.0249
+  }
+ ],
+ "orders": [
+  {
+   "name": "26 יח' (אפשרות: כמות שמגיעה למינימום)",
+   "lines": [
+    {
+     "part": "BU-30",
+     "rev": "A",
+     "qty": 26,
+     "priced": true,
+     "material": 50.79,
+     "machining": 406.02,
+     "r5": 40.6,
+     "setup": 700.0,
+     "anodize": 0.0,
+     "harden": 0.0,
+     "cost": 1197.41,
+     "margin": 299.35,
+     "unit_price": 57.57,
+     "line_total": 1497.0,
+     "unit_price_low": 54.35,
+     "unit_price_high": 64.01
+    }
+   ],
+   "all_priced": true,
+   "subtotal": 1497.0,
+   "min_order_topup": 3.0,
+   "net": 1500.0,
+   "vat": 270.0,
+   "total": 1770.0,
+   "lead_time_days": 15,
+   "lead_time_rule": "rules.md 3: 15 ימי עבודה"
+  }
+ ],
+ "errors": [],
+ "notes": [
+  "זמני המחזור הם זמני תקן מ-times.md (סינתטיים, לא מכוילים). טווח המחיר: 0.85 עד 1.30 מזמן התקן.",
+  "R6 חל רק על פעולה עם IT7 או הדוק יותר, או Ra 1.6 או חלק יותר. טולרנס גאומטרי לבד לא מפעיל אותו.",
+  "שטח לאנודייז ומשקל להקשיה מחושבים לפי מעטפת החלק (קוטר ואורך סופיים), הערכת יתר מכוונת."
+ ]
+}

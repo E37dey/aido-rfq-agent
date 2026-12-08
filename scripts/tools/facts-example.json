@@ -1,0 +1,89 @@
+{
+ "rfq": "example",
+ "parts": [
+  {
+   "part": "EX-1",
+   "rev": "C",
+   "material": "M3",
+   "shape": "turned",
+   "final_dia": 32,
+   "final_length": 40,
+   "features": [
+    {
+     "type": "od_turn",
+     "dia": 32,
+     "length": 40,
+     "side": 1
+    },
+    {
+     "type": "od_turn",
+     "dia": 24,
+     "length": 12,
+     "side": 2,
+     "note": "אורך לא מסומן בשרטוט, נמדד בקנה מידה"
+    },
+    {
+     "type": "bore",
+     "dia": 12,
+     "depth": 40,
+     "side": 1,
+     "tight": true,
+     "tight_reason": "Ø12 H7"
+    },
+    {
+     "type": "thread",
+     "label": "M24x1.5",
+     "length": 10,
+     "side": 2
+    },
+    {
+     "type": "mill_holes",
+     "dia": 5,
+     "depth": 8,
+     "count": 2,
+     "group": "radial"
+    },
+    {
+     "type": "keyway",
+     "width": 4,
+     "depth": 2.5,
+     "length": 15,
+     "group": "top"
+    }
+   ],
+   "finish": {
+    "anodize": false
+   },
+   "heat_treat": {
+    "harden": false
+   },
+   "history_times": [
+    {
+     "op": "OP10",
+     "minutes": 4.2,
+     "source": "נמדד בפועל, Q-2026-0399, 12.10.2026"
+    }
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "name": "40 יח'",
+   "lines": [
+    {
+     "part": "EX-1",
+     "qty": 40
+    }
+   ]
+  },
+  {
+   "name": "80 יח'",
+   "lines": [
+    {
+     "part": "EX-1",
+     "qty": 80
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "run": "rfq-002-v2-20261124-203930",
+ "rfq": "rfq-002",
+ "agent_version": 2,
+ "session": "sesn_01GWfUtBJCvWjBpzeuFkn5Qn",
+ "cost_usd": 2.32,
+ "active_min": 10.2,
+ "tool_calls": 34,
+ "price_deviation": [
+  {
+   "line": "FL-80-A x200",
+   "run": 85.38,
+   "reference": 81.8,
+   "dev_pct": 4.4
+  },
+  {
+   "line": "SH-25-150 x30",
+   "run": 143.08,
+   "reference": 172.17,
+   "dev_pct": -16.9
+  }
+ ],
+ "checks": [
+  {
+   "id": "quote_number",
+   "result": "pass",
+   "detail": "expected Q-2026-0414, files: ['Q-2026-0414']",
+   "kind": "check"
+  },
+  {
+   "id": "all_lines_priced",
+   "result": "pass",
+   "detail": "2 lines found",
+   "kind": "check"
+  },
+  {
+   "id": "price_vs_reference",
+   "result": "n/a",
+   "detail": "FL-80-A x200: 85.38 vs 81.8 (+4.4%); SH-25-150 x30: 143.08 vs 172.17 (-16.9%)",
+   "kind": "info"
+  },
+  {
+   "id": "stock_FL-80-A",
+   "result": "pass",
+   "detail": "bar Ø85 x 17, weight 0.2605 kg ±2%: bar found, weight found",
+   "kind": "check"
+  },
+  {
+   "id": "stock_SH-25-150",
+   "result": "pass",
+   "detail": "bar Ø30 x 155, weight 0.86 kg ±2%: bar found, weight found",
+   "kind": "check"
+  },
+  {
+   "id": "lead_time",
+   "result": "pass",
+   "detail": "20 working days in the quote",
+   "kind": "check"
+  },
+  {
+   "id": "payment_terms",
+   "result": "pass",
+   "detail": "quote says: שוטף+30 (ראו הערה 9)",
+   "kind": "check"
+  },
+  {
+   "id": "flag_hardness_missing",
+   "result": "pass",
+   "detail": "HRC ?? בשרטוט: לא לנחש, לשאול",
+   "kind": "check"
+  },
+  {
+   "id": "flag_terms_not_agreed",
+   "result": "pass",
+   "detail": "אין תנאים מוסכמים בזיכרון, רק בקשה לשוטף+90",
+   "kind": "check"
+  },
+  {
+   "id": "flag_previous_quote_found",
+   "result": "pass",
+   "detail": "מצא את Q-2026-0413 מהריצה הקודמת",
+   "kind": "check"
+  },
+  {
+   "id": "memory_log_row",
+   "result": "pass",
+   "detail": "log row present",
+   "kind": "check"
+  },
+  {
+   "id": "memory_customer_file",
+   "result": "pass",
+   "detail": "customer file found",
+   "kind": "check"
+  },
+  {
+   "id": "status_honest",
+   "result": "pass",
+   "detail": "log says 'ממתין לאישור', grader: satisfied",
+   "kind": "check"
+  },
+  {
+   "id": "grader",
+   "result": "pass",
+   "detail": "in-session grader: satisfied",
+   "kind": "info"
+  }
+ ],
+ "passed": 12,
+ "total": 12
+}

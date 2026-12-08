@@ -43,8 +43,11 @@ function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Beta
     catch {
         $msg = $_.Exception.Message
         if ($_.Exception.Response) {
+            $code = [int]$_.Exception.Response.StatusCode
             $sr = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream(), [System.Text.Encoding]::UTF8)
-            $msg = $sr.ReadToEnd()
+            $bodyText = $sr.ReadToEnd()
+            $msg = "HTTP $code $bodyText"
+            if ($code -eq 401) { $msg += " (the API key was rejected: deleted or wrong key?)" }
         }
         throw "API $Method $Path failed: $msg"
     }

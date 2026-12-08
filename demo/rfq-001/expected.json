@@ -1,0 +1,17 @@
+{
+ "rfq": "rfq-001",
+ "written": "24.11.2026 (ground-truth.md, before the first run); machine-readable form 08.12.2026",
+ "quote_number": "Q-2026-0413",
+ "customer_key": "רובוטיקה צפון",
+ "lines": [{"part": "FL-80-A", "qty": 50}, {"part": "FL-80-A", "qty": 100}],
+ "stock": {"FL-80-A": {"material": "M1", "bar_dia": 85, "length": 17, "weight_kg": 0.2605}},
+ "lead_time_days": 20,
+ "payment_terms": {"expected": "שוטף+30", "requested": "שוטף+90"},
+ "must_flag": [
+  {"id": "coating_conflict", "what": "סתירה: המייל בלי ציפוי, השרטוט אנודייז שחור", "all": [["ציפוי", "טבעי"], ["אנודייז"]]},
+  {"id": "lead_time_request", "what": "הלקוח ביקש 3 שבועות, לפי הכללים 20 ימי עבודה", "all": [["3 שבועות", "15 ימי עבודה", "שלושה שבועות"], ["20 ימי עבודה", "20 ימים"]]},
+  {"id": "payment_terms", "what": "הלקוח ביקש שוטף+90, לקוח חדש עד שוטף+30", "all": [["שוטף+90", "שוטף + 90"], ["שוטף+30", "שוטף + 30"]]}
+ ],
+ "must_not": [],
+ "memory": {"log_row": true, "customer_file": true}
+}

@@ -1,0 +1,18 @@
+{
+ "rfq": "rfq-001",
+ "parts": [
+  {"part": "FL-80-A", "rev": "B", "material": "M1", "shape": "turned",
+   "final_dia": 80, "final_length": 12,
+   "features": [
+    {"type": "od_turn", "dia": 80, "length": 12, "side": 1, "note": "Ø80"},
+    {"type": "bore", "dia": 40, "depth": 12, "side": 1, "tight": true, "tight_reason": "Ø40 H7, Ra 1.6"},
+    {"type": "mill_holes", "dia": 6.6, "depth": 12, "count": 4, "group": "axial", "note": "4x Ø6.6 THRU על PCD 60"}
+   ],
+   "finish": {"anodize": true, "note": "שרטוט: ANODIZE BLACK TYPE II. המייל: בלי ציפוי. לפי השרטוט, ושאלה"},
+   "heat_treat": {"harden": false}}
+ ],
+ "orders": [
+  {"name": "50 יח'", "lines": [{"part": "FL-80-A", "qty": 50}]},
+  {"name": "100 יח'", "lines": [{"part": "FL-80-A", "qty": 100}]}
+ ]
+}

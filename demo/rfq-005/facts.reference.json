@@ -1,0 +1,12 @@
+{
+ "rfq": "rfq-005",
+ "parts": [
+  {"part": "RL-98", "rev": "A", "material": "M2", "shape": "turned", "final_dia": 98, "final_length": 120,
+   "features": [
+    {"type": "od_turn", "dia": 98, "length": 120, "side": 1, "tight": true, "tight_reason": "Ø98 h7, Ra 1.6"},
+    {"type": "bore", "dia": 30, "depth": 120, "side": 1, "tight": true, "tight_reason": "Ø30 H7, Ra 1.6"}
+   ],
+   "finish": {"anodize": false}, "heat_treat": {"harden": false}}
+ ],
+ "orders": [{"name": "12 יח'", "lines": [{"part": "RL-98", "qty": 12}]}]
+}

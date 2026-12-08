@@ -1,0 +1,13 @@
+{
+ "rfq": "rfq-004",
+ "parts": [
+  {"part": "PN-12-60", "rev": "C", "material": "M3", "shape": "turned", "final_dia": 12, "final_length": 60,
+   "features": [
+    {"type": "od_turn", "dia": 12, "length": 60, "side": 1, "tight": true, "tight_reason": "Ø12 g6, Ra 0.8"},
+    {"type": "mill_holes", "dia": 4, "depth": 12, "count": 1, "group": "cross"}
+   ],
+   "finish": {"anodize": false, "note": "שרטוט: 304. מייל: 316. 316 לא במחירון. לפי השרטוט, ושאלה"},
+   "heat_treat": {"harden": false}}
+ ],
+ "orders": [{"name": "100 יח'", "lines": [{"part": "PN-12-60", "qty": 100}]}]
+}

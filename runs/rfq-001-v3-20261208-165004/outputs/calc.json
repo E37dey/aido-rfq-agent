@@ -1,0 +1,197 @@
+{
+ "calc_version": "3.0",
+ "pricing_hash": "6c4d7198197c",
+ "rfq": "Q-2026-0413 / רובוטיקה צפון / FL-80-A rev B",
+ "parts": [
+  {
+   "part": "FL-80-A",
+   "rev": "B",
+   "material": "M1",
+   "material_name": "AL 6061-T6, מוט עגול",
+   "stock": {
+    "bar_dia": 85.0,
+    "length": 17.0,
+    "min_dia_needed": 83.0,
+    "weight_kg": 0.2605,
+    "material_cost_per_unit": 10.9393,
+    "codes": [
+     "M1"
+    ]
+   },
+   "ops": [
+    {
+     "id": "OP10",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 1.535,
+       "what": "פייסינג צד 1"
+      },
+      {
+       "code": "T3",
+       "minutes": 0.922,
+       "what": "חריטה Ø80 x 12"
+      },
+      {
+       "code": "T4",
+       "minutes": 1.706,
+       "what": "קדח Ø40 x 12"
+      }
+     ],
+     "material_factor": 1.0,
+     "r6": true,
+     "r6_reason": [
+      "Ø40 H7 (+0.025/0), Ra 1.6"
+     ],
+     "minutes_base": 4.663,
+     "minutes": 5.829,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    },
+    {
+     "id": "OP20",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 1.535,
+       "what": "פייסינג צד 2"
+      }
+     ],
+     "material_factor": 1.0,
+     "r6": false,
+     "r6_reason": [],
+     "minutes_base": 2.035,
+     "minutes": 2.035,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    },
+    {
+     "id": "OP30",
+     "machine": "milling",
+     "rate_code": "R2",
+     "setup_code": "R4",
+     "rate_per_hour": 280.0,
+     "setup_cost": 450.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T6",
+       "minutes": 0.3,
+       "what": "מיקום בכרסום"
+      },
+      {
+       "code": "T7",
+       "minutes": 1.08,
+       "what": "4 חורים Ø6.6 x 12"
+      }
+     ],
+     "material_factor": 1.0,
+     "r6": false,
+     "r6_reason": [],
+     "minutes_base": 1.88,
+     "minutes": 1.88,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    }
+   ],
+   "anodize": true,
+   "area_dm2": 1.307,
+   "harden": false,
+   "part_weight_kg": 0.1629
+  }
+ ],
+ "orders": [
+  {
+   "name": "50 יח'",
+   "lines": [
+    {
+     "part": "FL-80-A",
+     "rev": "B",
+     "qty": 50,
+     "priced": true,
+     "material": 546.96,
+     "machining": 2011.47,
+     "r5": 201.15,
+     "setup": 1150.0,
+     "anodize": 400.0,
+     "harden": 0.0,
+     "cost": 4309.58,
+     "margin": 1077.39,
+     "unit_price": 107.74,
+     "line_total": 5387.0,
+     "unit_price_low": 99.44,
+     "unit_price_high": 124.33
+    }
+   ],
+   "all_priced": true,
+   "subtotal": 5387.0,
+   "min_order_topup": 0.0,
+   "net": 5387.0,
+   "vat": 970.0,
+   "total": 6357.0,
+   "lead_time_days": 20,
+   "lead_time_rule": "rules.md 3: 15 ימי עבודה + 5 לקבלן משנה"
+  },
+  {
+   "name": "100 יח'",
+   "lines": [
+    {
+     "part": "FL-80-A",
+     "rev": "B",
+     "qty": 100,
+     "priced": true,
+     "material": 1093.93,
+     "machining": 4022.93,
+     "r5": 402.29,
+     "setup": 1150.0,
+     "anodize": 450.0,
+     "harden": 0.0,
+     "cost": 7119.16,
+     "margin": 1779.79,
+     "unit_price": 88.99,
+     "line_total": 8899.0,
+     "unit_price_low": 80.69,
+     "unit_price_high": 105.58
+    }
+   ],
+   "all_priced": true,
+   "subtotal": 8899.0,
+   "min_order_topup": 0.0,
+   "net": 8899.0,
+   "vat": 1602.0,
+   "total": 10501.0,
+   "lead_time_days": 20,
+   "lead_time_rule": "rules.md 3: 15 ימי עבודה + 5 לקבלן משנה"
+  }
+ ],
+ "errors": [],
+ "notes": [
+  "זמני המחזור הם זמני תקן מ-times.md (סינתטיים, לא מכוילים). טווח המחיר: 0.85 עד 1.30 מזמן התקן.",
+  "R6 חל רק על פעולה עם IT7 או הדוק יותר, או Ra 1.6 או חלק יותר. טולרנס גאומטרי לבד לא מפעיל אותו.",
+  "שטח לאנודייז ומשקל להקשיה מחושבים לפי מעטפת החלק (קוטר ואורך סופיים), הערכת יתר מכוונת."
+ ]
+}

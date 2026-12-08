@@ -1,0 +1,12 @@
+{
+ "rfq": "rfq-003",
+ "parts": [
+  {"part": "BU-30", "rev": "A", "material": "M4", "shape": "turned", "final_dia": 30, "final_length": 25,
+   "features": [
+    {"type": "od_turn", "dia": 30, "length": 25, "side": 1},
+    {"type": "bore", "dia": 16, "depth": 25, "side": 1, "tight": true, "tight_reason": "Ø16 H7"}
+   ],
+   "finish": {"anodize": false}, "heat_treat": {"harden": false}}
+ ],
+ "orders": [{"name": "20 יח'", "lines": [{"part": "BU-30", "qty": 20}]}]
+}

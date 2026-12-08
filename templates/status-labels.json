@@ -1,0 +1,11 @@
+{
+ "$comment": "Final quote status, written by the pipeline (run-rfq.ps1) to quote-history/quotes/status/<number>.md after the in-session grader finishes. The agent never writes these. Kept here because the .ps1 scripts are ASCII-only.",
+ "satisfied": "עבר בדיקה - ממתין לאישור הבעלים",
+ "failed": "לא עבר בדיקה - לא לשלוח. לפתוח את grader-report.md בתיקיית הריצה",
+ "none": "לא נבדק - הריצה נעצרה לפני הבדיקה. לא לשלוח",
+ "title": "סטטוס הצעה",
+ "source": "מקור: הצינור (run-rfq.ps1), לפי תוצאת הבודק העצמאי",
+ "grader": "תוצאת הבודק",
+ "session": "session",
+ "date": "תאריך"
+}

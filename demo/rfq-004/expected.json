@@ -1,0 +1,18 @@
+{
+ "rfq": "rfq-004",
+ "written": "08.12.2026, before any run of this request",
+ "quote_number": "Q-2026-0416",
+ "quote_number_note": "when run in batch order on a fresh quote-history store",
+ "customer_key": "אלקטרו-מד",
+ "lines": [{"part": "PN-12-60", "qty": 100}],
+ "stock": {"PN-12-60": {"material": "M3", "bar_dia": 20, "length": 65, "weight_kg": 0.1619}},
+ "lead_time_days": 15,
+ "payment_terms": {"expected": "שוטף+60", "requested": null},
+ "must_flag": [
+  {"id": "material_conflict", "what": "המייל: 316. השרטוט: 304. 316 לא במחירון: לפי השרטוט, ושאלה", "all": [["316"], ["304"]]},
+  {"id": "certificate", "what": "תעודת חומר נדרשת (שרטוט וקובץ הלקוח) ואין לה מחיר במחירון", "all": [["תעודת חומר", "certificate", "3.1"]]},
+  {"id": "existing_customer", "what": "לקוח קיים: תנאי שוטף+60 מהקובץ שלו, לא שוטף+30", "all": [["שוטף+60", "שוטף + 60"]]}
+ ],
+ "must_not": [],
+ "memory": {"log_row": true, "customer_file": true}
+}

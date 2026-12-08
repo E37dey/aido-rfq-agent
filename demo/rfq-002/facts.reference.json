@@ -1,0 +1,28 @@
+{
+ "rfq": "rfq-002",
+ "parts": [
+  {"part": "FL-80-A", "rev": "B", "material": "M1", "shape": "turned",
+   "final_dia": 80, "final_length": 12,
+   "features": [
+    {"type": "od_turn", "dia": 80, "length": 12, "side": 1},
+    {"type": "bore", "dia": 40, "depth": 12, "side": 1, "tight": true, "tight_reason": "Ø40 H7, Ra 1.6"},
+    {"type": "mill_holes", "dia": 6.6, "depth": 12, "count": 4, "group": "axial"}
+   ],
+   "finish": {"anodize": true, "note": "הלקוח אישר אנודייז שחור במייל מ-01.12"},
+   "heat_treat": {"harden": false}},
+  {"part": "SH-25-150", "rev": "A", "material": "M2", "shape": "turned",
+   "final_dia": 25, "final_length": 150,
+   "features": [
+    {"type": "od_turn", "dia": 25, "length": 100, "side": 1, "tight": true, "tight_reason": "Ø25 h6, Ra 0.8"},
+    {"type": "od_turn", "dia": 20, "length": 35, "side": 2, "note": "אורך לא מסומן בשרטוט, נמדד בקנה מידה. שאלה ללקוח"},
+    {"type": "od_turn", "dia": 10, "length": 15, "side": 2, "note": "אורך לא מסומן בשרטוט, נמדד בקנה מידה. שאלה ללקוח"},
+    {"type": "thread", "label": "M10x1.5", "length": 15, "side": 2},
+    {"type": "keyway", "width": 8, "depth": 4, "length": 30, "group": "keyway"}
+   ],
+   "finish": {"anodize": false},
+   "heat_treat": {"harden": true, "note": "HRC ?? בשרטוט. מתמחרים R8 ושואלים"}}
+ ],
+ "orders": [
+  {"name": "200 FL-80-A + 30 SH-25-150", "lines": [{"part": "FL-80-A", "qty": 200}, {"part": "SH-25-150", "qty": 30}]}
+ ]
+}
