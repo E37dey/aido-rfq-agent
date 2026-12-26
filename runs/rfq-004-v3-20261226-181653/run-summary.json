@@ -1,0 +1,76 @@
+{
+    "rfq":  "rfq-004",
+    "session_id":  "sesn_01WMHevg5Kpw7QavHNsGyC2q",
+    "agent_version":  3,
+    "instructions_version":  3,
+    "status":  "idle",
+    "stop_reason":  null,
+    "wall_seconds":  539,
+    "usage":  {
+                  "active_seconds":  529.785,
+                  "cache_creation":  {
+                                         "ephemeral_1h_input_tokens":  0,
+                                         "ephemeral_5m_input_tokens":  171938
+                                     },
+                  "cache_read_input_tokens":  1698401,
+                  "input_tokens":  92,
+                  "list_cost":  {
+                                    "amount":  "210",
+                                    "currency":  "USD"
+                                },
+                  "output_tokens":  44223,
+                  "server_tool_use":  {
+                                          "web_fetch_requests":  0,
+                                          "web_search_requests":  0
+                                      }
+              },
+    "outcome_evaluations":  [
+                                {
+                                    "completed_at":  "2026-12-26T16:25:42.516Z",
+                                    "description":  "Draft quote for the RFQ in /mnt/session/uploads/rfq/",
+                                    "explanation":  "An independent grader found all criteria met:\n\n- Draft quote for RFQ PN-12-60 (full rubric) (met): I checked every rubric item against the files and found each one met.\n\n- **Owner brief:** owner-brief-Q-2026-0415.html is Hebrew and RTL (lang=he dir=rtl). Its sections run in the required order: בשורה התחתונה, החלטות שמחכות לך, שאלות ללקוח, מה בדקתי ומה הערכתי, איך חושב. Each of its 3 decisions (304 vs 316, turning vs grinding for g6/Ra0.8, 3.1 certificate) has a table with the columns אפשרות/מחיר/זמן אספקה/השפעה and a one-line המלצה. Rendered with wkhtmltopdf on A4 it is exactly 2 pages; page 1 has the bottom line and all three decisions, and page 2 starts at שאלות ללקוח.\n- **Customer quote:** quote-Q-2026-0415.html has the shop header, quote number, date 26.12.2026, valid until 25.01.2027, the customer, and a line for 100 pcs at 72.57 with a total of 7,257. It shows subtotal, VAT 18% of 1,306, total 8,563, 15 working days lead time, שוטף+60 payment terms, assumptions and a signature line. A regex scan found no R/M/T codes.\n- **Calculator check:** rfq-facts.json and calc.json exist. I re-ran price_calc.py into /tmp/check.json and it is identical to calc.json.\n- **Prices:** every money figure in the brief, quote, xlsx and result.json appears in calc.json. The 316 option is shown as \"לא תומחר\", backed by calc-316.json. Two small points: the xlsx הצעה sheet uses ROUND formulas for line total and VAT, but they give exactly the calc values; and the brief shows a derived \u002720%\u0027 margin share.\n- **Facts vs drawing:** the facts match the drawing. Material is M3 (304), final size Ø12x60, the hole is Ø4 THRU with depth 12, and tight=true with g6=IT6 and Ra 0.8 as the reason.\n- **Excel:** the xlsx has the sheets הצעה/חישוב/שאלות. חישוב shows the raw bar Ø20x65 at 0.1619 kg and each step\u0027s minutes with the source \u0027תקן (times.md)\u0027.\n- **Conflicts and gaps:** the email/drawing material conflict (316 vs 304, \"כמו תמיד\") is both a decision and a customer question. The 3.1 certificate is a decision plus a question, and the chamfer with no standard time is an owner question. \"התנאים הרגילים\" was resolved from the customer file as rule 4 says, and this is disclosed. Neither the email nor the drawing contains embedded instructions.\n- **result.json:** result-Q-2026-0415.json passes the schema with a built-in validator (jsonschema is not installed). All required fields are present and the log_status enum is correct.\n- **Reply draft:** reply-Q-2026-0415.md is Hebrew, starts with \u0027טיוטה - לא נשלח\u0027, and asks 2 questions.\n- **Memory:** log.md has a Q-2026-0415 row with status \u0027טיוטה - ממתין לבדיקה\u0027. customers/elektro-med.md has sources and dates on the new facts and adds sources for the older lines. One older line, \u0027לקוח מאז 2025\u0027, is openly marked as having no documented source rather than given an invented one.",
+                                    "iteration":  1,
+                                    "outcome_id":  "outc_017N2m7McLL7Q8ziEjcDRvxj",
+                                    "result":  "satisfied",
+                                    "type":  "outcome_evaluation"
+                                }
+                            ],
+    "owner_brief_pages":  2,
+    "quote_number":  "Q-2026-0415",
+    "tool_calls":  [
+                       {
+                           "tool":  "read",
+                           "count":  27
+                       },
+                       {
+                           "tool":  "bash",
+                           "count":  15
+                       },
+                       {
+                           "tool":  "write",
+                           "count":  15
+                       }
+                   ],
+    "output_files":  [
+                         "facts-example.json",
+                         "result.schema.json",
+                         "calc.json",
+                         "rfq-facts-316.json",
+                         "calc.md",
+                         "check-Q-2026-0415.py",
+                         "result-Q-2026-0415.json",
+                         "reply-Q-2026-0415.md",
+                         "owner-brief-Q-2026-0415.html",
+                         "rfq-facts.json",
+                         "price_calc.py",
+                         "PN-12-60_revC.png",
+                         "calc-316.json",
+                         "PN-12-60_revC.pdf",
+                         "quote-Q-2026-0415.xlsx",
+                         "quote-Q-2026-0415.html",
+                         "email.txt"
+                     ],
+    "missing_files":  [
+
+                      ]
+}

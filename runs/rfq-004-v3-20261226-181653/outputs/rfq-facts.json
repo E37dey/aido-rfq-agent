@@ -1,0 +1,57 @@
+{
+ "rfq": "Q-2026-0415 אלקטרו-מד (דמו) PN-12-60 rev C, מייל 03.12.2026",
+ "parts": [
+  {
+   "part": "PN-12-60",
+   "rev": "C",
+   "material": "M3",
+   "shape": "turned",
+   "description": "פין ציר (HINGE PIN)",
+   "material_source": "שרטוט: STAINLESS STEEL 304 (1.4301). המייל מבקש נירוסטה 316 - סתירה, מתומחר לפי השרטוט",
+   "final_dia": 12,
+   "final_length": 60,
+   "features": [
+    {
+     "type": "od_turn",
+     "dia": 12,
+     "length": 60,
+     "side": 1,
+     "tight": true,
+     "tight_reason": "Ø12 g6 (-0.006/-0.017, IT6) ו-Ra 0.8",
+     "note": "חריטה לכל האורך מצד 1 (חלק ממוט, ניתוק בסוף). פאזה 0.5x45° בשני הקצוות כלולה בחריטה, אין לה זמן תקן נפרד"
+    },
+    {
+     "type": "mill_holes",
+     "dia": 4,
+     "depth": 12,
+     "count": 1,
+     "group": "radial",
+     "note": "Ø4 THRU (CROSS HOLE), עומק = הקוטר 12. מרכז החור 10 מ\"מ מהקצה (מסומן בשרטוט), טולרנס כללי ISO 2768-f"
+    }
+   ],
+   "finish": {
+    "anodize": false,
+    "note": "PASSIVATE NOT REQUIRED"
+   },
+   "heat_treat": {
+    "harden": false
+   },
+   "other_requirements": [
+    "תעודת חומר EN 10204 3.1 (הערה 3 בשרטוט)",
+    "טולרנס כללי ISO 2768-f"
+   ],
+   "history_times": []
+  }
+ ],
+ "orders": [
+  {
+   "name": "100 יח'",
+   "lines": [
+    {
+     "part": "PN-12-60",
+     "qty": 100
+    }
+   ]
+  }
+ ]
+}
