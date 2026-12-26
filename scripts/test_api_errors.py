@@ -80,6 +80,29 @@ class ApiErrors(unittest.TestCase):
         self.assertIn("99999", out)
         self.assertEqual(hits, 1)
 
+    def test_download_saves_the_exact_bytes(self):
+        data = "\u05d4\u05e6\u05e2\u05d4 123".encode() + b"\x00\xff"
+        out, hits = self.run_ps([(429, {"retry-after": "0"}, LIMIT), (200, {}, data)], "Save-ApiFile 'f1' \"$T\\quote.html\"")
+        self.assertNotIn("THROWN", out)
+        with open(os.path.join(self.tmp, "quote.html"), "rb") as f:
+            self.assertEqual(f.read(), data)
+        self.assertEqual(os.listdir(self.tmp), ["quote.html"])
+
+    def test_failed_download_leaves_no_file(self):
+        for plan in ([(404, {}, LIMIT)], [(429, {"retry-after": "0"}, LIMIT)], [(299, {}, b"half")]):
+            with self.subTest(plan[0][0]):
+                out, _ = self.run_ps(plan, "Save-ApiFile 'f1' \"$T\\quote.html\"")
+                self.assertIn("THROWN", out)
+                self.assertEqual(os.listdir(self.tmp), [])
+
+    def test_upload_returns_the_file_or_throws(self):
+        make = "[System.IO.File]::WriteAllText(\"$T\\email.txt\", 'hi'); "
+        out, hits = self.run_ps([(429, {"retry-after": "0"}, LIMIT), (200, {}, {"id": "file_9"})], make + '(Send-ApiFile "$T\\email.txt").id')
+        self.assertIn("file_9", out)
+        self.assertEqual(hits, 2)
+        out, _ = self.run_ps([(401, {}, LIMIT)], make + 'Send-ApiFile "$T\\email.txt"')
+        self.assertIn("HTTP 401", out)
+
 
 if __name__ == "__main__":
     unittest.main()

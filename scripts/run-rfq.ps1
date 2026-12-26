@@ -35,18 +35,14 @@ if ($ResumeSessionId) {
 Step "Uploading $name"
 $resources = @()
 foreach ($f in (Get-ChildItem $RfqDir -File | Where-Object { $_.Extension -in @(".txt", ".pdf", ".png") })) {
-    $up = & curl.exe -s "$ApiBase/files" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -F "file=@$($f.FullName)"
-    $file = $up | ConvertFrom-Json
-    if (-not $file.id) { throw "Upload failed for $($f.Name): $up" }
+    $file = Send-ApiFile $f.FullName
     $resources += [pscustomobject]@{ type = "file"; file_id = $file.id; mount_path = "/rfq/$($f.Name)" }
     Write-Host "  $($f.Name) -> $($file.id)"
 }
 # Version 3+: the deterministic price calculator, the result schema and a facts example, mounted read-only at /tools/
 if ($gen -ge 3) {
     foreach ($t in @((Join-Path $Repo "scripts\price_calc.py"), (Join-Path $Repo "templates\result.schema.json"), (Join-Path $Repo "scripts\tools\facts-example.json"))) {
-        $up = & curl.exe -s "$ApiBase/files" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -F "file=@$t"
-        $file = $up | ConvertFrom-Json
-        if (-not $file.id) { throw "Upload failed for $t : $up" }
+        $file = Send-ApiFile $t
         $resources += [pscustomobject]@{ type = "file"; file_id = $file.id; mount_path = "/tools/$(Split-Path $t -Leaf)" }
         Write-Host "  tools/$(Split-Path $t -Leaf) -> $($file.id)"
     }
@@ -103,10 +99,11 @@ $outs = $null
 for ($i = 0; $i -lt 5 -and -not $outs; $i++) { Start-Sleep -Seconds 3; $outs = (Invoke-Api GET "/files?scope_id=$sid").data }
 $outDir = Join-Path $RunDir "outputs"; New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $inputNames = @(Get-ChildItem $RfqDir -File | ForEach-Object { $_.Name }) + @("price_calc.py", "result.schema.json", "facts-example.json")
+$missing = @()
 foreach ($f in $outs) {
     if ($inputNames -contains $f.filename) { continue }   # uploaded inputs are listed too, but cannot be downloaded
-    & curl.exe -s -o (Join-Path $outDir $f.filename) "$ApiBase/files/$($f.id)/content" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" -H "anthropic-beta: $BetaAgents"
-    Write-Host "Downloaded: $($f.filename)"
+    try { Save-ApiFile $f.id (Join-Path $outDir $f.filename); Write-Host "Downloaded: $($f.filename)" }
+    catch { $missing += $f.filename; Write-Host "MISSING $_" -ForegroundColor Red }
 }
 
 # 5b. HTML outputs -> PDF with the local Chrome (Hebrew RTL renders correctly there)
@@ -167,13 +164,14 @@ $summary = [pscustomobject]@{
     status = $st.status; stop_reason = $st.stop_reason; wall_seconds = $elapsed
     usage = $st.usage; outcome_evaluations = $st.outcome_evaluations; owner_brief_pages = $briefPages; quote_number = $quoteNo
     tool_calls = ($tools | Group-Object | ForEach-Object { [pscustomobject]@{ tool = $_.Name; count = $_.Count } })
-    output_files = @($outs | ForEach-Object { $_.filename })
+    output_files = @($outs | ForEach-Object { $_.filename }); missing_files = $missing
 }
 Write-Utf8 (Join-Path $RunDir "run-summary.json") ($summary | ConvertTo-Json -Depth 10)
 Step "Done"
 Write-Host "Status: $($st.status)   Wall time: $elapsed s"
 if ($st.usage.list_cost) { Write-Host ("List cost: {0:N2} {1}" -f ([double]$st.usage.list_cost.amount / 100), $st.usage.list_cost.currency) }
 Write-Host "Results: $RunDir"
+if ($missing) { Write-Host "Not downloaded: $($missing -join ', '). Run again with -ResumeSessionId $sid (no new session)." -ForegroundColor Red }
 
 # 8. Offline check against demo\<rfq>\expected.json (no API, no cost)
 $py = Get-Command python -ErrorAction SilentlyContinue

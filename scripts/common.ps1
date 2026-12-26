@@ -33,6 +33,7 @@ $Key = Get-ApiKey
 
 # 429 comes in two kinds (docs\place.md, section 4). With retry-after: too many requests this minute, so wait
 # and try again. Without it: the monthly spend limit, and trying again does not help.
+$Curl = Join-Path $env:SystemRoot "System32\curl.exe"   # not the one from Git: it cannot open files under a Hebrew folder name
 $MaxAttempts = 3
 $MaxWaitSeconds = 300
 function Wait-Retry([int]$Code, [string]$RetryAfter, [int]$Attempt) {
@@ -47,6 +48,41 @@ function Get-ErrorHint([int]$Code, [string]$RetryAfter) {
     if ($Code -eq 429 -and -not $RetryAfter) { return " (no retry-after: probably the monthly spend limit. Check Limits in the Console)" }
     if ($Code -eq 429) { return " (retry-after: $RetryAfter s)" }
     return ""
+}
+
+# Files go through curl.exe (multipart upload, binary download). The body lands in a .part file and gets
+# its real name only after a full 2xx answer, so an error body is never saved as if it were the file.
+function Invoke-Curl([string]$OutFile, [string]$What, [string[]]$CurlArgs) {
+    $part = "$OutFile.part"; $head = "$OutFile.headers"
+    try {
+        for ($i = 1; ; $i++) {
+            $code = [int](& $Curl -s -o $part -D $head -w "%{http_code}" -H "x-api-key: $Key" -H "anthropic-version: $ApiVersion" @CurlArgs)
+            $exit = $LASTEXITCODE
+            if ($exit -eq 0 -and $code -ge 200 -and $code -lt 300) { Move-Item -LiteralPath $part -Destination $OutFile -Force; return }
+            $after = ""
+            if (Test-Path -LiteralPath $head) {
+                $line = Get-Content -LiteralPath $head | Where-Object { $_ -match "^retry-after:" } | Select-Object -Last 1
+                if ($line) { $after = ($line -split ":", 2)[1].Trim() }
+            }
+            if ($exit -eq 0 -and (Wait-Retry $code $after $i)) { continue }
+            $bodyText = if ($exit -eq 0 -and (Test-Path -LiteralPath $part)) { Read-Utf8 $part } else { "curl exit code $exit" }
+            throw "$What failed: HTTP $code $bodyText$(Get-ErrorHint $code $after)"
+        }
+    }
+    finally { foreach ($f in @($part, $head)) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } } }
+}
+function Save-ApiFile([string]$FileId, [string]$OutFile) {
+    Invoke-Curl $OutFile "Download of $(Split-Path $OutFile -Leaf)" @("-H", "anthropic-beta: $BetaAgents", "$ApiBase/files/$FileId/content")
+}
+function Send-ApiFile([string]$Path) {
+    $answer = [System.IO.Path]::GetTempFileName()
+    try {
+        Invoke-Curl $answer "Upload of $(Split-Path $Path -Leaf)" @("-F", "file=@$Path", "$ApiBase/files")
+        $file = Read-Utf8 $answer | ConvertFrom-Json
+        if (-not $file.id) { throw "Upload of $(Split-Path $Path -Leaf) returned no file id" }
+        return $file
+    }
+    finally { Remove-Item -LiteralPath $answer -Force -ErrorAction SilentlyContinue }
 }
 
 function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Beta = $BetaAgents) {
