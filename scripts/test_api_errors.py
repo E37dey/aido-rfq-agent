@@ -70,6 +70,12 @@ class ApiErrors(unittest.TestCase):
         self.assertIn("spend limit", out)
         self.assertEqual(hits, 1)
 
+    def test_error_shows_the_text_from_the_server(self):
+        for status in (400, 401, 429):
+            with self.subTest(status):
+                out, _ = self.run_ps([(status, {}, LIMIT)], "Invoke-Api GET '/x'")
+                self.assertIn("slow down", out)
+
     def test_400_and_401_are_not_retried(self):
         for status in (400, 401):
             with self.subTest(status):

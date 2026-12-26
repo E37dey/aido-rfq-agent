@@ -100,7 +100,9 @@ function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Beta
         if ($_.Exception.Response) {
             $code = [int]$_.Exception.Response.StatusCode
             $after = [string]$_.Exception.Response.Headers["Retry-After"]
-            $sr = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream(), [System.Text.Encoding]::UTF8)
+            $stream = $_.Exception.Response.GetResponseStream()
+            if ($stream.CanSeek) { $stream.Position = 0 }   # Invoke-WebRequest already read it to the end
+            $sr = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
             $bodyText = $sr.ReadToEnd()
             $_.Exception.Response.Close()
             if (Wait-Retry $code $after $i) { continue }

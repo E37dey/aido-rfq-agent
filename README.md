@@ -79,6 +79,7 @@ python scripts/eval_run.py --report docs/eval-report.md
 |---|---|---|
 | תכנון | למי, כמה ובאיזו מהירות. יומן החלטות | [SPEC.md, סעיף 1א](SPEC.md#1א-למי-כמה-ובאיזו-מהירות), [docs/decisions.md](docs/decisions.md) |
 | מיקום | בית לכל רכיב, משאבים, rate limits בשלוש שכבות, מה קורה ב-429, סודות | [docs/place.md](docs/place.md) |
+| ניהול | שמונה צעדים לכל טיקט, ומה לעולם לא עושים | [practice.md](practice.md), [CLAUDE.md](CLAUDE.md) |
 | עמידות | הסקריפט מחכה ומנסה שוב ב-429, ולא שומר שגיאה במקום תוצר | `scripts/common.ps1`, `scripts/test_api_errors.py` |
 | בדיקות | שער על כל PR: tests, תקינות הריפו, evals מול קו בסיס. בלי API ובלי עלות | [ci.yml](.github/workflows/ci.yml), `scripts/eval_gate.py` |
 
@@ -90,6 +91,7 @@ python scripts/eval_run.py --report docs/eval-report.md
 - [SPEC.md](SPEC.md): מה הסוכן עושה, הכלים, הזיכרון, המעקות והבדיקה.
 - [Architecture.md](Architecture.md): תרשימי זרימה, הזיכרון בין ריצות, גרסאות, וגרסת הפיילוט.
 - [VERIFY.md](VERIFY.md): איך לבדוק את הכול בלי להריץ. מה נשתל, מה נמצא, ואיפה לראות את זה.
+- [practice.md](practice.md): איך עובדים על טיקט, ומה השער דורש.
 - [docs/place.md](docs/place.md): איפה כל רכיב יושב, מגבלות וסודות. [docs/decisions.md](docs/decisions.md): יומן החלטות.
 - [make/README.md](make/README.md): אותו סוכן גם ב-Make (Make AI Agent עם Data store), השוואה בין שתי הפלטפורמות על אותה בקשה, ו-scenario שבו Make מפעיל את סוכן Claude.
 
