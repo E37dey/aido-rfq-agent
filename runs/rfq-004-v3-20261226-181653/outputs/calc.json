@@ -1,0 +1,161 @@
+{
+ "calc_version": "3.0",
+ "pricing_hash": "6c4d7198197c",
+ "rfq": "Q-2026-0415 אלקטרו-מד (דמו) PN-12-60 rev C, מייל 03.12.2026",
+ "parts": [
+  {
+   "part": "PN-12-60",
+   "rev": "C",
+   "material": "M3",
+   "material_name": "נירוסטה 304, מוט עגול",
+   "stock": {
+    "bar_dia": 20.0,
+    "length": 65.0,
+    "min_dia_needed": 15.0,
+    "weight_kg": 0.1619,
+    "material_cost_per_unit": 5.1819,
+    "codes": [
+     "M3"
+    ]
+   },
+   "ops": [
+    {
+     "id": "OP10",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 1.157,
+       "what": "פייסינג צד 1"
+      },
+      {
+       "code": "T3",
+       "minutes": 3.163,
+       "what": "חריטה Ø12 x 60"
+      }
+     ],
+     "material_factor": 2.5,
+     "r6": true,
+     "r6_reason": [
+      "Ø12 g6 (-0.006/-0.017, IT6) ו-Ra 0.8"
+     ],
+     "minutes_base": 4.82,
+     "minutes": 6.025,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    },
+    {
+     "id": "OP20",
+     "machine": "turning",
+     "rate_code": "R1",
+     "setup_code": "R3",
+     "rate_per_hour": 240.0,
+     "setup_cost": 350.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T2",
+       "minutes": 1.157,
+       "what": "פייסינג צד 2"
+      }
+     ],
+     "material_factor": 2.5,
+     "r6": false,
+     "r6_reason": [],
+     "minutes_base": 1.657,
+     "minutes": 1.657,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    },
+    {
+     "id": "OP30",
+     "machine": "milling",
+     "rate_code": "R2",
+     "setup_code": "R4",
+     "rate_per_hour": 280.0,
+     "setup_cost": 450.0,
+     "steps": [
+      {
+       "code": "T1",
+       "minutes": 0.5,
+       "what": "טעינה ופריקה"
+      },
+      {
+       "code": "T6",
+       "minutes": 0.3,
+       "what": "מיקום בכרסום"
+      },
+      {
+       "code": "T7",
+       "minutes": 0.675,
+       "what": "1 חורים Ø4 x 12"
+      }
+     ],
+     "material_factor": 2.5,
+     "r6": false,
+     "r6_reason": [],
+     "minutes_base": 1.475,
+     "minutes": 1.475,
+     "from_history": false,
+     "source": "תקן (times.md)"
+    }
+   ],
+   "anodize": false,
+   "area_dm2": 0.249,
+   "harden": false,
+   "part_weight_kg": 0.0538
+  }
+ ],
+ "orders": [
+  {
+   "name": "100 יח'",
+   "lines": [
+    {
+     "part": "PN-12-60",
+     "rev": "C",
+     "qty": 100,
+     "priced": true,
+     "material": 518.19,
+     "machining": 3761.13,
+     "r5": 376.11,
+     "setup": 1150.0,
+     "anodize": 0.0,
+     "harden": 0.0,
+     "cost": 5805.44,
+     "margin": 1451.36,
+     "unit_price": 72.57,
+     "line_total": 7257.0,
+     "unit_price_low": 64.81,
+     "unit_price_high": 88.08
+    }
+   ],
+   "all_priced": true,
+   "subtotal": 7257.0,
+   "min_order_topup": 0.0,
+   "net": 7257.0,
+   "vat": 1306.0,
+   "total": 8563.0,
+   "lead_time_days": 15,
+   "lead_time_rule": "rules.md 3: 15 ימי עבודה"
+  }
+ ],
+ "errors": [],
+ "notes": [
+  "זמני המחזור הם זמני תקן מ-times.md (סינתטיים, לא מכוילים). טווח המחיר: 0.85 עד 1.30 מזמן התקן.",
+  "R6 חל רק על פעולה עם IT7 או הדוק יותר, או Ra 1.6 או חלק יותר. טולרנס גאומטרי לבד לא מפעיל אותו.",
+  "שטח לאנודייז ומשקל להקשיה מחושבים לפי מעטפת החלק (קוטר ואורך סופיים), הערכת יתר מכוונת."
+ ]
+}

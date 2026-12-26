@@ -1,0 +1,34 @@
+{
+ "calc_version": "3.0",
+ "pricing_hash": "6c4d7198197c",
+ "rfq": "Q-2026-0415 אלקטרו-מד (דמו) PN-12-60 rev C, מייל 03.12.2026",
+ "parts": [],
+ "orders": [
+  {
+   "name": "100 יח'",
+   "lines": [
+    {
+     "part": "PN-12-60",
+     "qty": 100,
+     "priced": false
+    }
+   ],
+   "all_priced": false,
+   "subtotal": null,
+   "min_order_topup": null,
+   "net": null,
+   "vat": null,
+   "total": null,
+   "lead_time_days": 15,
+   "lead_time_rule": "rules.md 3: 15 ימי עבודה"
+  }
+ ],
+ "errors": [
+  "PN-12-60: material code '316' is not in materials.md. Owner question, no price."
+ ],
+ "notes": [
+  "זמני המחזור הם זמני תקן מ-times.md (סינתטיים, לא מכוילים). טווח המחיר: 0.85 עד 1.30 מזמן התקן.",
+  "R6 חל רק על פעולה עם IT7 או הדוק יותר, או Ra 1.6 או חלק יותר. טולרנס גאומטרי לבד לא מפעיל אותו.",
+  "שטח לאנודייז ומשקל להקשיה מחושבים לפי מעטפת החלק (קוטר ואורך סופיים), הערכת יתר מכוונת."
+ ]
+}
