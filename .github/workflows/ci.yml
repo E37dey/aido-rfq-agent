@@ -49,3 +49,15 @@ jobs:
           if [ -n "$changed" ]; then
             echo "::warning::The agent's instructions, rubric or price tables changed. The saved runs do not cover this. A new run is needed: $(echo $changed)"
           fi
+
+  # The scripts run on Windows PowerShell 5.1, so their error handling is tested there, against a local server.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: API errors, on Windows PowerShell 5.1
+        run: python scripts/test_api_errors.py -v
