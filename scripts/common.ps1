@@ -31,6 +31,24 @@ function Get-ApiKey {
 }
 $Key = Get-ApiKey
 
+# 429 comes in two kinds (docs\place.md, section 4). With retry-after: too many requests this minute, so wait
+# and try again. Without it: the monthly spend limit, and trying again does not help.
+$MaxAttempts = 3
+$MaxWaitSeconds = 300
+function Wait-Retry([int]$Code, [string]$RetryAfter, [int]$Attempt) {
+    $sec = 0
+    if ($Code -ne 429 -or $Attempt -ge $MaxAttempts -or -not [int]::TryParse($RetryAfter, [ref]$sec) -or $sec -gt $MaxWaitSeconds) { return $false }
+    Write-Host "  429, waiting $sec s (attempt $Attempt of $MaxAttempts)" -ForegroundColor Yellow
+    Start-Sleep -Seconds $sec
+    return $true
+}
+function Get-ErrorHint([int]$Code, [string]$RetryAfter) {
+    if ($Code -eq 401) { return " (the API key was rejected: deleted or wrong key?)" }
+    if ($Code -eq 429 -and -not $RetryAfter) { return " (no retry-after: probably the monthly spend limit. Check Limits in the Console)" }
+    if ($Code -eq 429) { return " (retry-after: $RetryAfter s)" }
+    return ""
+}
+
 function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Beta = $BetaAgents) {
     $headers = @{ "x-api-key" = $Key; "anthropic-version" = $ApiVersion; "anthropic-beta" = $Beta }
     $p = @{ Method = $Method; Uri = "$ApiBase$Path"; Headers = $headers; UseBasicParsing = $true }
@@ -39,17 +57,21 @@ function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Beta
         $p.Body = [System.Text.Encoding]::UTF8.GetBytes($json)
         $p.ContentType = "application/json; charset=utf-8"
     }
-    try { $r = Invoke-WebRequest @p }
-    catch {
+    for ($i = 1; ; $i++) {
+      try { $r = Invoke-WebRequest @p; break }
+      catch {
         $msg = $_.Exception.Message
         if ($_.Exception.Response) {
             $code = [int]$_.Exception.Response.StatusCode
+            $after = [string]$_.Exception.Response.Headers["Retry-After"]
             $sr = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream(), [System.Text.Encoding]::UTF8)
             $bodyText = $sr.ReadToEnd()
-            $msg = "HTTP $code $bodyText"
-            if ($code -eq 401) { $msg += " (the API key was rejected: deleted or wrong key?)" }
+            $_.Exception.Response.Close()
+            if (Wait-Retry $code $after $i) { continue }
+            $msg = "HTTP $code $bodyText$(Get-ErrorHint $code $after)"
         }
         throw "API $Method $Path failed: $msg"
+      }
     }
     $t = [System.Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray())
     if ($t) { return $t | ConvertFrom-Json }

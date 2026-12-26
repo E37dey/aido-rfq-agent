@@ -75,7 +75,12 @@ Write-Host "Session: $sid  (watch it live in the Console: Sessions)"
 $t0 = Get-Date; $deadline = $t0.AddMinutes($TimeoutMinutes)
 do {
     Start-Sleep -Seconds 15
-    $st = Invoke-Api GET "/sessions/$sid"
+    try { $st = Invoke-Api GET "/sessions/$sid" }
+    catch {
+        Write-Host "The session keeps running and costing money. Collect it later with:" -ForegroundColor Yellow
+        Write-Host "  .\scripts\run-rfq.ps1 -RfqDir `"$RfqDir`" -ResumeSessionId $sid" -ForegroundColor Yellow
+        throw
+    }
     Write-Host ("  {0,4}s  status={1}" -f [int]((Get-Date) - $t0).TotalSeconds, $st.status)
 } while (($st.status -eq "running" -or $st.status -eq "rescheduling") -and (Get-Date) -lt $deadline)
 $elapsed = [int]((Get-Date) - $t0).TotalSeconds
