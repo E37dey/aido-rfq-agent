@@ -1,8 +1,10 @@
 """What the PowerShell scripts do when the API says no. A local server plays the API: no key, no cost.
 Windows only (PowerShell 5.1 and curl.exe). Run: python scripts/test_api_errors.py  (from the repo root)."""
+import glob
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -102,6 +104,17 @@ class ApiErrors(unittest.TestCase):
         self.assertEqual(hits, 2)
         out, _ = self.run_ps([(401, {}, LIMIT)], make + 'Send-ApiFile "$T\\email.txt"')
         self.assertIn("HTTP 401", out)
+
+
+class Estimate(unittest.TestCase):
+    def test_batch_estimate_uses_the_highest_saved_cost(self):
+        costs = []
+        for path in glob.glob(os.path.join(REPO, "runs", "*", "run-summary.json")):
+            with open(path, encoding="utf-8-sig") as f:
+                costs.append(float(json.load(f)["usage"]["list_cost"]["amount"]) / 100)
+        with open(os.path.join(HERE, "run-batch.ps1"), encoding="ascii") as f:
+            used = float(re.search(r"\$UsdPerRunHigh = ([\d.]+)", f.read()).group(1))
+        self.assertAlmostEqual(used, max(costs), places=2)
 
 
 if __name__ == "__main__":

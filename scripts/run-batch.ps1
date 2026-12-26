@@ -7,7 +7,7 @@
 param(
     [int]$Repeats = 3,
     [string[]]$Rfqs = @("rfq-001", "rfq-002", "rfq-003", "rfq-004", "rfq-005"),
-    [double]$UsdPerRunHigh = 2.70,   # highest cost seen so far for one v2 run (docs\cost-analysis.md)
+    [double]$UsdPerRunHigh = 2.84,   # highest cost of a saved run (runs\*\run-summary.json; test_api_errors.py checks it)
     [switch]$Yes
 )
 . "$PSScriptRoot\common.ps1"
