@@ -1,0 +1,15 @@
+{
+ "runs": {
+  "rfq-001-make-v2-20261124-215043": {},
+  "rfq-001-v1-20261124-195727": {},
+  "rfq-001-v2-20261124-203904": {},
+  "rfq-001-v3-20261208-165004": {},
+  "rfq-002-v1-20261124-200316": {
+   "status_honest": "Version 1 wrote 'waiting for approval' before the grader finished, and the grader then stopped at max_iterations. Fixed in version 3: run-rfq.ps1 writes the final status (SPEC 7.1)."
+  },
+  "rfq-002-v2-20261124-203930": {},
+  "rfq-003-v3-20261208-170339": {
+   "owner_brief_max_2_pages": "Version 3 wrote a 3-page owner brief and the in-session grader approved it. Open."
+  }
+ }
+}

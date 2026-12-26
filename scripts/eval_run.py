@@ -309,16 +309,8 @@ def report(results, P):
     return "\n".join(L) + "\n"
 
 
-def main(argv=None):
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser()
-    ap.add_argument("runs", nargs="*")
-    ap.add_argument("--report")
-    ap.add_argument("--pricing", default=os.path.join(REPO, "seed", "pricing"))
-    a = ap.parse_args(argv)
-    P = pc.load_pricing(a.pricing)
-    dirs = a.runs or sorted(d for d in glob.glob(os.path.join(REPO, "runs", "*")) if os.path.isdir(d))
+def evaluate(dirs, P, write=True):
+    """Check each run folder once per session. write=False leaves the folders untouched (eval_gate.py)."""
     results, seen = [], set()
     for d in dirs:
         if not os.path.exists(os.path.join(d, "run-summary.json")):
@@ -333,13 +325,28 @@ def main(argv=None):
             continue
         seen.add(run["session"])
         r = check(run, P)
-        with open(os.path.join(d, "eval.json"), "w", encoding="utf-8") as f:
-            json.dump(r, f, ensure_ascii=False, indent=1)
+        if write:
+            with open(os.path.join(d, "eval.json"), "w", encoding="utf-8") as f:
+                json.dump(r, f, ensure_ascii=False, indent=1)
         results.append(r)
         print(f"{r['run']}: {r['passed']}/{r['total']}")
         for c in r["checks"]:
             if c["result"] == "fail" or c["kind"] == "info":
                 print(f"   {c['result']:4} {c['id']}: {c['detail']}")
+    return results
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("runs", nargs="*")
+    ap.add_argument("--report")
+    ap.add_argument("--pricing", default=os.path.join(REPO, "seed", "pricing"))
+    a = ap.parse_args(argv)
+    P = pc.load_pricing(a.pricing)
+    dirs = a.runs or sorted(d for d in glob.glob(os.path.join(REPO, "runs", "*")) if os.path.isdir(d))
+    results = evaluate(dirs, P)
     if a.report:
         with open(os.path.join(REPO, a.report) if not os.path.isabs(a.report) else a.report, "w", encoding="utf-8") as f:
             f.write(report(results, P))

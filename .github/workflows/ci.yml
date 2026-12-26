@@ -1,0 +1,51 @@
+# The gate every change passes before it is merged. Free: it reads files and never calls the Claude API,
+# so it needs no secret. What it cannot check: a change to the agent's instructions (practice.md, step 5).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+
+      - name: Tests
+        run: python -m unittest discover -s scripts -p "test_*.py"
+
+      - name: PowerShell scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem scripts -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            foreach ($e in $errors) { Write-Host "$($_.Name): $($e.Message)"; $bad++ }
+          }
+          exit [int]($bad -gt 0)
+
+      - name: Evals against the baseline
+        run: python scripts/eval_gate.py
+
+      - name: Warn when the agent itself changed
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE...HEAD" -- templates/agent-rfq-quoter.json templates/session-rfq.json seed/)
+          if [ -n "$changed" ]; then
+            echo "::warning::The agent's instructions, rubric or price tables changed. The saved runs do not cover this. A new run is needed: $(echo $changed)"
+          fi
