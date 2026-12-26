@@ -304,7 +304,7 @@ flowchart TD
 
 | מה | איפה | איך נבדק |
 |---|---|---|
-| שער על כל PR | `.github/workflows/ci.yml` | רץ ב-GitHub Actions על כל PR |
+| שער על כל PR | `.github/workflows/ci.yml` | מוגדר לרוץ ב-GitHub Actions על כל PR. הבדיקות עוברות מקומית, וב-GitHub עוד לא הייתה ריצה (26.12) |
 | evals מול קו בסיס | `scripts/eval_gate.py`, `scripts/eval_baseline.json` | 9 בדיקות יחידה. על הריצות השמורות: 84 מ-86 בדיקות עוברות, ושני הכישלונות ידועים |
 | 429, הורדה שנכשלה והערכת עלות | `scripts/common.ps1`, `scripts/run-rfq.ps1`, `scripts/run-batch.ps1` | 9 בדיקות מול שרת מקומי, וריצה מלאה של הסקריפט מולו |
 | תקינות הריפו | `scripts/test_repo.py` | JSON, קישורים, סודות, סקריפטים |
